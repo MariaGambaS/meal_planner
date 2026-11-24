@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function uid() {
+      return request.auth.uid;
+    }
+    // Members of a household (reads the household doc once).
+    function householdMembers(hid) {
+      return get(/databases/$(database)/documents/households/$(hid)).data.memberIds;
+    }
+    function isHouseholdMember(hid) {
+      return signedIn() && uid() in householdMembers(hid);
+    }
+
+    // A user owns their profile and favorites.
+    match /users/{userId} {
+      allow read, write: if signedIn() && uid() == userId;
+
+      match /favorites/{mealId} {
+        allow read, write: if signedIn() && uid() == userId;
+      }
+    }
+
+    // Invite codes: any signed-in user may look up a single code (get) and
+    // create one when forming a household. Listing is not allowed.
+    match /inviteCodes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn();
+    }
+
+    // Households.
+    match /households/{hid} {
+      // Only members can read.
+      allow read: if signedIn() && uid() in resource.data.memberIds;
+
+      // Create: the creator is the owner and the only initial member.
+      allow create: if signedIn()
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.memberIds == [uid()];
+
+      // Update is allowed only in three shapes, and never changes the owner:
+      //  - the owner edits the household (e.g. rename) and stays a member;
+      //  - a new user joins by adding only themselves;
+      //  - a member leaves by removing only themselves.
+      allow update: if signedIn()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && (
+          (resource.data.ownerId == uid()
+            && uid() in request.resource.data.memberIds)
+          || (!(uid() in resource.data.memberIds)
+            && request.resource.data.memberIds
+                 == resource.data.memberIds.concat([uid()]))
+          || (uid() in resource.data.memberIds
+            && !(uid() in request.resource.data.memberIds))
+        );
+
+      // Shared data: readable and writable only by household members.
+      match /planEntries/{entryId} {
+        allow read, write: if isHouseholdMember(hid);
+      }
+      match /manualItems/{itemId} {
+        allow read, write: if isHouseholdMember(hid);
+      }
+      match /groceryChecks/{checkId} {
+        allow read, write: if isHouseholdMember(hid);
+      }
+    }
+  }
+}

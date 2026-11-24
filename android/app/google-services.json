@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "855336383430",
+    "project_id": "mealplanner-924e8",
+    "storage_bucket": "mealplanner-924e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:855336383430:android:a03176700f8a6a42e4b8c7",
+        "android_client_info": {
+          "package_name": "com.mariagamba.meal_planner"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "855336383430-d8pl29r8lph7rk474ibj66nqtp9ma2ti.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mariagamba.meal_planner",
+            "certificate_hash": "a7d2a45c148dc460c2ad6920ce65c036476d673f"
+          }
+        },
+        {
+          "client_id": "855336383430-vlmvpcu025ttc56mhqu2p6jd92fafei0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQ-58LEsIQ5mq9zxz5V543KROkFThvJgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "855336383430-vlmvpcu025ttc56mhqu2p6jd92fafei0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "855336383430-vjh3eq5hr6vg7h695pfm0537majmgngm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mariagamba.mealPlanner"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
